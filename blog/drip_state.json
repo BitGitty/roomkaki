@@ -1,5 +1,5 @@
 {
- "last_release": "2026-11-28",
+ "last_release": "2026-11-29",
  "log": [
   {
    "date": "2026-11-18",
@@ -44,6 +44,10 @@
   {
    "date": "2026-11-28",
    "post": "011-what-landlords-look-for"
+  },
+  {
+   "date": "2026-11-29",
+   "post": "012-room-wanted-post-tips"
   }
  ]
 }
