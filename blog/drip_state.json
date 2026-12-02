@@ -1,5 +1,5 @@
 {
- "last_release": "2026-12-01",
+ "last_release": "2026-12-02",
  "log": [
   {
    "date": "2026-11-18",
@@ -56,6 +56,10 @@
   {
    "date": "2026-12-01",
    "post": "014-moving-out-getting-deposit-back"
+  },
+  {
+   "date": "2026-12-02",
+   "post": "015-stamp-duty-tenancy-agreement-explained"
   }
  ]
 }
