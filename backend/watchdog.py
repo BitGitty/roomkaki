@@ -22,6 +22,13 @@ if "ALERTS_JOB_SECRET" not in os.environ and _ENV.exists():
     _oid = ROOT / "backend" / ".owner_tg_id"
     if _oid.exists():
         os.environ.setdefault("OWNER_CHAT_ID", _oid.read_text(encoding="utf-8").strip())
+    # PC run: blog/market files are committed by GitHub Actions — pull first or every check reads a stale copy
+    # (12-05: "no guide since 11-24" while the blog had published daily). A failed pull is reported, not hidden.
+    import subprocess
+    _PULL_FAILED = subprocess.run(["git", "-C", str(ROOT), "pull", "-q", "--ff-only"],
+                                  capture_output=True, timeout=60).returncode != 0
+else:
+    _PULL_FAILED = False
 SB, ANON = "https://uumiwuvbxzmtxuwmutis.supabase.co", "sb_publishable_E2ECaIgR-2fLWAEeDfVnMA_5_balO9b"
 REPO = "BitGitty/roomkaki"
 
@@ -41,6 +48,8 @@ def rules(f: dict) -> list:
         out.append(f"🟠 {f['pending']} new post(s) waiting for approval, oldest {f['pending_hours']:.0f} h — approve or reject")
     if f.get("tg_age_h") is not None and f["tg_age_h"] > 3:
         out.append(f"🟠 the Telegram job (alerts + channel) last ran {f['tg_age_h']:.0f} h ago")
+    if f.get("pull_failed"):
+        out.append("🟠 the PC copy of the site can't update from GitHub — its checks may be out of date")
     if f.get("market_months_old", 0) > 3:
         out.append(f"🟡 market data is {f['market_months_old']} months old — the monthly refresh may be failing")
     return out
@@ -54,7 +63,7 @@ def get(url, headers=None, data=None):
 
 
 def gather() -> dict:
-    f = {"today": date.today()}
+    f = {"today": date.today(), "pull_failed": _PULL_FAILED}
     try:
         s, b = get("https://roomkaki.com/")
         f["site_ok"] = s == 200 and b"RoomKaki" in b
@@ -107,7 +116,8 @@ def main() -> int:
         assert len(rules({**ok, "pending": 1, "pending_hours": 2})) == 0, "fresh pending is fine"
         assert len(rules({**ok, "tg_age_h": 5})) == 1, "stalled Telegram job must alert"
         assert len(rules({**ok, "ready_guides": 2})) == 1, "low queue must alert"
-        print("watchdog self-check passed (7 rules)")
+        assert len(rules({**ok, "pull_failed": True})) == 1, "stale PC copy must alert"
+        print("watchdog self-check passed (8 rules)")
         return 0
     f = gather()
     found = rules(f)

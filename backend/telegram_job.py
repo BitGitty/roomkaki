@@ -17,6 +17,9 @@ if "ROOMKAKI_BOT_TOKEN" not in os.environ and _ENV.exists():
         if "=" in _l and not _l.startswith("#"):
             _k, _v = _l.split("=", 1)
             os.environ.setdefault(_k.strip(), _v.strip())
+    # PC run: GitHub Actions commit the blog/market files, so the local copy goes stale unless pulled (12-05)
+    import subprocess
+    subprocess.run(["git", "-C", str(_ENV.parent.parent), "pull", "-q", "--ff-only"], capture_output=True, timeout=60)
 
 SB = "https://uumiwuvbxzmtxuwmutis.supabase.co"
 ANON = "sb_publishable_E2ECaIgR-2fLWAEeDfVnMA_5_balO9b"
@@ -115,12 +118,16 @@ def channel():
     except Exception:                                       # noqa: BLE001
         g = None
     posted = False
-    if g and rpc("job_get_state", p_key="channel_last_guide") != g["slug"]:
+    # post only a guide NEWER than the last one posted: two runners with different copies of latest.json used to
+    # flip-flop and re-post the same two guides every run (12-05: ~20 duplicate channel posts)
+    last = rpc("job_get_state", p_key="channel_last_guide_date") or ""
+    if g and g.get("date", "") > last and rpc("job_get_state", p_key="channel_last_guide") != g["slug"]:
         tg("sendMessage", chat_id=CHANNEL, parse_mode="HTML",
            text=f"📖 <b>{esc(g['title_en'])}</b>\n{esc(g['summary_en'])}\n\n{SITE}/blog/{g['slug']}.html")
         posted = True
         if not DRY:
             rpc("job_set_state", p_key="channel_last_guide", p_value=g["slug"])
+            rpc("job_set_state", p_key="channel_last_guide_date", p_value=g["date"])
     print(f"channel: {len(rows)} new listings checked, guide {'posted' if posted else 'already posted / none'}")
 
 
