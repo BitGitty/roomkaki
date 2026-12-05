@@ -24,5 +24,6 @@ jobs:
         env:
           ROOMKAKI_BOT_TOKEN: ${{ secrets.ROOMKAKI_BOT_TOKEN }}
           ALERTS_JOB_SECRET: ${{ secrets.ALERTS_JOB_SECRET }}
+          OWNER_CHAT_ID: ${{ secrets.OWNER_CHAT_ID }}
           ROOMKAKI_CHANNEL: "@roomkaki"
         run: python backend/telegram_job.py

@@ -17,6 +17,9 @@ if "ROOMKAKI_BOT_TOKEN" not in os.environ and _ENV.exists():
         if "=" in _l and not _l.startswith("#"):
             _k, _v = _l.split("=", 1)
             os.environ.setdefault(_k.strip(), _v.strip())
+    _oid = _ENV.parent / ".owner_tg_id"
+    if _oid.exists():
+        os.environ.setdefault("OWNER_CHAT_ID", _oid.read_text(encoding="utf-8").strip())
     # PC run: GitHub Actions commit the blog/market files, so the local copy goes stale unless pulled (12-05)
     import subprocess
     subprocess.run(["git", "-C", str(_ENV.parent.parent), "pull", "-q", "--ff-only"], capture_output=True, timeout=60)
@@ -27,6 +30,7 @@ SITE = "https://roomkaki.com"
 TOKEN = os.environ["ROOMKAKI_BOT_TOKEN"]
 SECRET = os.environ["ALERTS_JOB_SECRET"]
 CHANNEL = os.environ.get("ROOMKAKI_CHANNEL", "@roomkaki")
+OWNER = os.environ.get("OWNER_CHAT_ID", "")          # only this chat may approve/reject posts
 DRY = "--dry" in sys.argv
 ROOT = Path(__file__).resolve().parent.parent
 
@@ -61,10 +65,13 @@ HELP = ("🏠 <b>RoomKaki</b> — free rooms for our community in Singapore.\n\n
 
 
 def inbox():
-    upd = tg("getUpdates", timeout=0, allowed_updates=["message"]).get("result", [])
+    upd = tg("getUpdates", timeout=0, allowed_updates=["message", "callback_query"]).get("result", [])
     last = None
     for u in upd:
         last = u["update_id"]
+        if u.get("callback_query"):
+            moderate_tap(u["callback_query"])
+            continue
         m = u.get("message") or {}
         chat, text = (m.get("chat") or {}).get("id"), (m.get("text") or "").strip()
         if not chat or (m.get("chat") or {}).get("type") != "private":
@@ -81,6 +88,41 @@ def inbox():
             tg("sendMessage", chat_id=chat, parse_mode="HTML", text=HELP, disable_web_page_preview=True)
     if last is not None and not DRY:
         tg("getUpdates", offset=last + 1, timeout=0)          # confirms them, so Telegram won't resend
+
+
+def moderate_tap(q):
+    """Owner tapped Approve/Reject under a pending post. Anyone else's tap is ignored."""
+    data, who = q.get("data") or "", str((q.get("from") or {}).get("id"))
+    if not OWNER or who != OWNER or ":" not in data:
+        tg("answerCallbackQuery", callback_query_id=q["id"], text="Not allowed")
+        return
+    act, lid = data.split(":", 1)
+    res = rpc("job_moderate", p_id=int(lid), p_approve=(act == "ok")) if not DRY else "dry"
+    tg("answerCallbackQuery", callback_query_id=q["id"], text=f"#{lid}: {res}")
+    msg = q.get("message") or {}
+    if msg:
+        tg("editMessageText", chat_id=msg["chat"]["id"], message_id=msg["message_id"], parse_mode="HTML",
+           text=esc(msg.get("text", "")) + f"\n\n<b>→ {'✅ live' if res == 'live' else '❌ ' + str(res)}</b>")
+
+
+def pending_to_owner():
+    """DM the owner each NEW pending post once, with Approve / Reject buttons (posts waited 9 days before, 12-05)."""
+    if not OWNER:
+        return
+    seen = int(rpc("job_get_state", p_key="mod_notified_max") or 0)
+    rows = [r for r in (rpc("job_pending_listings") or []) if r["id"] > seen]
+    for r in rows:
+        kind = "🙋 Looking for a room" if r["listing_kind"] == "wanted" else "🏠 Room offered"
+        text = (f"New post #{r['id']} waiting for approval\n{kind}: <b>{esc(r['title'])}</b>\n"
+                f"S${r['price_month']:,} · {esc(r['room_type'])} · {esc(r['area'])}"
+                f"{' · ' + esc(r['station']) + ' MRT' if r.get('station') else ''}\n"
+                f"{esc((r.get('description') or '')[:400])}\nPhone: {esc(r.get('contact_phone'))}")
+        tg("sendMessage", chat_id=OWNER, parse_mode="HTML", text=text,
+           reply_markup={"inline_keyboard": [[{"text": "✅ Approve", "callback_data": f"ok:{r['id']}"},
+                                              {"text": "❌ Reject", "callback_data": f"no:{r['id']}"}]]})
+    if rows and not DRY:
+        rpc("job_set_state", p_key="mod_notified_max", p_value=str(rows[-1]["id"]))
+    print(f"moderation: {len(rows)} new pending post(s) sent to owner")
 
 
 def alerts():
@@ -133,6 +175,7 @@ def channel():
 
 if __name__ == "__main__":
     inbox()
+    pending_to_owner()
     alerts()
     channel()
     if not DRY:   # heartbeat for the watchdog, whichever machine ran the job (PC every 15 min, GitHub as backup)
