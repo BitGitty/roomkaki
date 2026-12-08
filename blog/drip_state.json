@@ -1,5 +1,5 @@
 {
- "last_release": "2026-12-07",
+ "last_release": "2026-12-08",
  "log": [
   {
    "date": "2026-11-18",
@@ -76,6 +76,10 @@
   {
    "date": "2026-12-07",
    "post": "019-diplomatic-clause-explained"
+  },
+  {
+   "date": "2026-12-08",
+   "post": "020-notice-period-ending-a-room-tenancy"
   }
  ]
 }
