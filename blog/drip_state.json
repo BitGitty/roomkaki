@@ -1,5 +1,5 @@
 {
- "last_release": "2026-12-08",
+ "last_release": "2026-12-09",
  "log": [
   {
    "date": "2026-11-18",
@@ -80,6 +80,10 @@
   {
    "date": "2026-12-08",
    "post": "020-notice-period-ending-a-room-tenancy"
+  },
+  {
+   "date": "2026-12-09",
+   "post": "021-whole-flat-vs-bedroom-rental-which-approval"
   }
  ]
 }
