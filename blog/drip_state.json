@@ -1,5 +1,5 @@
 {
- "last_release": "2026-12-10",
+ "last_release": "2026-12-11",
  "log": [
   {
    "date": "2026-11-18",
@@ -88,6 +88,10 @@
   {
    "date": "2026-12-10",
    "post": "022-early-termination-penalty-what-is-normal"
+  },
+  {
+   "date": "2026-12-11",
+   "post": "023-december-january-lease-renewal-rush"
   }
  ]
 }
