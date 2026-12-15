@@ -1,5 +1,5 @@
 {
- "last_release": "2026-12-14",
+ "last_release": "2026-12-15",
  "log": [
   {
    "date": "2026-11-18",
@@ -104,6 +104,10 @@
   {
    "date": "2026-12-14",
    "post": "026-minimum-occupation-period-before-you-can-rent-out"
+  },
+  {
+   "date": "2026-12-15",
+   "post": "027-small-claims-tribunal-for-tenants"
   }
  ]
 }
