@@ -1,5 +1,5 @@
 {
- "last_release": "2026-12-18",
+ "last_release": "2026-12-19",
  "log": [
   {
    "date": "2026-11-18",
@@ -120,6 +120,10 @@
   {
    "date": "2026-12-18",
    "post": "030-updating-your-address-with-ica"
+  },
+  {
+   "date": "2026-12-19",
+   "post": "031-is-rental-income-taxable-in-singapore"
   }
  ]
 }
