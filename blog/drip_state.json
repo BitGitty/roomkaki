@@ -1,5 +1,5 @@
 {
- "last_release": "2026-12-21",
+ "last_release": "2026-12-22",
  "log": [
   {
    "date": "2026-11-18",
@@ -132,6 +132,10 @@
   {
    "date": "2026-12-21",
    "post": "033-employment-pass-renting-private-property"
+  },
+  {
+   "date": "2026-12-22",
+   "post": "034-students-pass-holders-renting-a-room"
   }
  ]
 }
