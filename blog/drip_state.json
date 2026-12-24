@@ -1,5 +1,5 @@
 {
- "last_release": "2026-12-23",
+ "last_release": "2026-12-24",
  "log": [
   {
    "date": "2026-11-18",
@@ -140,6 +140,10 @@
   {
    "date": "2026-12-23",
    "post": "035-work-permit-holders-and-hdb-rooms"
+  },
+  {
+   "date": "2026-12-24",
+   "post": "036-expenses-you-can-deduct-from-rental-income"
   }
  ]
 }
