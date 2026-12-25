@@ -1,5 +1,5 @@
 {
- "last_release": "2026-12-24",
+ "last_release": "2026-12-25",
  "log": [
   {
    "date": "2026-11-18",
@@ -144,6 +144,10 @@
   {
    "date": "2026-12-24",
    "post": "036-expenses-you-can-deduct-from-rental-income"
+  },
+  {
+   "date": "2026-12-25",
+   "post": "037-settling-in-near-boon-lay-and-jurong"
   }
  ]
 }
