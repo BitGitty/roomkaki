@@ -42,3 +42,11 @@ RESUME.md
 market/raw/
 backend/.owner_tg_id
 promo/fb/
+*token*.json.*
+*token*.bak
+*token*.txt
+*credential*.json.*
+*.bak
+.wrangler/
+storage_state*.json
+*cookies*.json
