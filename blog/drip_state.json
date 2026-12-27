@@ -1,5 +1,5 @@
 {
- "last_release": "2026-12-26",
+ "last_release": "2026-12-27",
  "log": [
   {
    "date": "2026-11-18",
@@ -152,6 +152,10 @@
   {
    "date": "2026-12-26",
    "post": "038-opening-a-bank-account-as-a-new-renter"
+  },
+  {
+   "date": "2026-12-27",
+   "post": "039-setting-up-your-sp-utilities-account"
   }
  ]
 }
