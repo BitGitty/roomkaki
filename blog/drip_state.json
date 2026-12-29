@@ -1,5 +1,5 @@
 {
- "last_release": "2026-12-28",
+ "last_release": "2026-12-29",
  "log": [
   {
    "date": "2026-11-18",
@@ -160,6 +160,10 @@
   {
    "date": "2026-12-28",
    "post": "040-internet-and-wifi-setup-for-a-rented-room"
+  },
+  {
+   "date": "2026-12-29",
+   "post": "041-condo-landlords-mcst-house-rules-for-subletting"
   }
  ]
 }
