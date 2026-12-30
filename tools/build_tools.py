@@ -63,6 +63,12 @@ FOOT = """
 """
 
 
+# 2026-12-30 (owner go): our own paid app, shown only where it fits. The link is its free demo; ?src= tells us it came from here.
+DRIFTLESS = ('<div class="panelbox"><b>💱 Sending money home every month?</b><p>Driftless shows if your savings are on track when '
+             'you earn in S$ and support family in another currency. It is our own app: the demo is free, the full app is US$12, one time.</p>'
+             '<p><a href="https://driftless-money-app.pages.dev/?src=roomkaki" target="_blank" rel="noopener">Try the free demo →</a></p></div>\n')
+
+
 def build() -> int:
     built = 0
     for slug, icon, title, desc in TOOLS:
@@ -78,7 +84,7 @@ def build() -> int:
                         ensure_ascii=False).replace("</", "<\\/")
         page = HEAD.format(title=html.escape(title), desc=html.escape(desc), site=SITE, path=f"{slug}.html", ld=ld) + \
             f'<p class="crumb"><a href="/tools/">← All tools</a></p>\n<h1>{icon} {html.escape(title)}</h1>\n' + \
-            f'<p class="lead">{html.escape(desc)}</p>\n' + body + FOOT
+            f'<p class="lead">{html.escape(desc)}</p>\n' + body + (DRIFTLESS if slug == "rent-budget" else "") + FOOT
         (ROOT / f"{slug}.html").write_text(page, encoding="utf-8")
         built += 1
     cards = "\n".join(
@@ -92,7 +98,7 @@ def build() -> int:
                                        "hasPart": [{"@type": "WebApplication", "name": t, "url": f"{SITE}/tools/{s}.html"}
                                                    for s, _i, t, _d in TOOLS]}, ensure_ascii=False)) + \
         '<h1>🧰 Free renting tools</h1>\n<p class="lead">Quick, free tools for renting a room in Singapore. ' \
-        'No sign-up. Nothing you type is saved.</p>\n' + f'<div class="toolgrid">\n{cards}\n</div>' + FOOT
+        'No sign-up. Nothing you type is saved.</p>\n' + f'<div class="toolgrid">\n{cards}\n</div>\n' + DRIFTLESS + FOOT
     (ROOT / "index.html").write_text(index, encoding="utf-8")
     sm = ROOT.parent / "sitemap.xml"
     xml = re.sub(r"\s*<url><loc>https://roomkaki\.com/tools/[^<]*</loc></url>", "", sm.read_text(encoding="utf-8"))
