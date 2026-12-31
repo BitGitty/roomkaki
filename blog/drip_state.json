@@ -1,5 +1,5 @@
 {
- "last_release": "2026-12-30",
+ "last_release": "2026-12-31",
  "log": [
   {
    "date": "2026-11-18",
@@ -168,6 +168,10 @@
   {
    "date": "2026-12-30",
    "post": "042-aircon-servicing-who-pays-what"
+  },
+  {
+   "date": "2026-12-31",
+   "post": "043-settling-in-near-woodlands"
   }
  ]
 }
