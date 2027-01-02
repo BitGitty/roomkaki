@@ -1,5 +1,5 @@
 {
- "last_release": "2027-01-01",
+ "last_release": "2027-01-02",
  "log": [
   {
    "date": "2026-11-18",
@@ -176,6 +176,10 @@
   {
    "date": "2027-01-01",
    "post": "044-who-pays-for-repairs-tenant-or-landlord"
+  },
+  {
+   "date": "2027-01-02",
+   "post": "045-pest-infestation-in-a-rented-room-what-to-do"
   }
  ]
 }
